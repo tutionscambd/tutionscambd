@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টিউশন প্রতারক এলার্ট | Scam Alert BD</title>
+    <style>
+        /* Global Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            width: 85%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4d4d;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d4d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1') no-repeat center center/cover;
+            height: 400px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ff4d4d;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .btn-main {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-main:hover {
+            background-color: #cc0000;
+        }
+
+        /* Main Container */
+        .container {
+            width: 85%;
+            margin: 40px auto;
+        }
+
+        /* Scam List Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: #ff4d4d;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            display: flex;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background-color: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .scam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .scam-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-top: 4px solid #ff4d4d;
+            transition: transform 0.3s;
+        }
+
+        .scam-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .scam-info {
+            padding: 20px;
+        }
+
+        .scam-info h3 {
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .scam-info p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .scam-info .status {
+            display: inline-block;
+            background-color: #ffe6e6;
+            color: #ff4d4d;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Report Form Section */
+        .report-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .btn-submit {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #ff4d4d;
+        }
+
+        /* Disclaimer Section */
+        .disclaimer {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            color: #856404;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">🚨 ScamAlert BD</div>
+            <ul class="nav-links">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#scam-list">প্রতারকদের তালিকা</a></li>
+                <li><a href="#report">অভিযোগ জমা দিন</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>টিউশন প্রতারকদের রুখে দাঁড়ান</h1>
+        <p>ভুয়া মিডিয়া, অ্যাডভান্সড ফি নিয়ে গায়েব হওয়া প্রতারক এবং টিউশন দেওয়ার নামে জালিয়াতি চক্রের হাত থেকে নিজেকে এবং অন্য শিক্ষার্থীদের রক্ষা করুন।</p>
+        <a href="#report" class="btn-main">রিপোর্ট করুন</a>
+    </section>
+
+    <div class="container">
+
+        <div class="disclaimer">
+            <strong>শতর্কবার্তা (Disclaimer):</strong> এখানে প্রকাশিত সমস্ত তথ্য ভুক্তভোগী শিক্ষার্থীদের দ্বারা প্রদানকৃত। কোনো আইনি পদক্ষেপ বা চূড়ান্ত সিদ্ধান্তের আগে কর্তৃপক্ষের মাধ্যমে সত্যতা যাচাই করার অনুরোধ করা হলো। কোনো মিথ্যা তথ্য ছড়ানোর উদ্দেশ্যে এই প্ল্যাটফর্ম ব্যবহার করা দণ্ডনীয় অপরাধ।
+        </div>
+
+        <section id="scam-list" style="margin-top: 50px;">
+            <h2 class="section-title">সাম্প্রতিক রিপোর্টকৃত প্রতারক/মিডিয়া</h2>
+            
+            <div class="search-box">
+                <input type="text" placeholder="নাম, ফোন নম্বর বা এলাকা দিয়ে খুঁজুন...">
+                <button type="button">খুঁজুন</button>
+            </div>
+
+            <div class="scam-grid">
+                
+                <div class="scam-card">
+                    <div class="scam-info">
+                        <h3>অগ্রগামী টিউটরস (ভুয়া মিডিয়া)</h3>
+                        <p><strong>এলাকা:</strong> ফার্মগেট, ঢাকা</p>
+                        <p><strong>ফোন:</strong> 017XXXXXXXX</p>
+                        <p><strong>অভিযোগ:</strong> ৫০% ম্যাচিং ফি অগ্রিম নিয়ে ফোন ব্লক করে দিয়েছে। কোনো টিউশন দেয়নি।</p>
+                        <span class="status">প্রমাণিত প্রতারক</span>
+                    </div>
+                </div>
+
+                <div class="scam-card">
+                    <div class="scam-info">
+                        <h3>রাশেদ খান (ভুয়া অভিভাবক)</h3>
+                        <p><strong>এলাকা:</strong> চকবাজার, চট্টগ্রাম</p>
+                        <p><strong>ফোন:</strong> 019XXXXXXXX</p>
+                        <p><strong>অভিযোগ:</strong> নিজেকে অভিভাবক পরিচয় দিয়ে রেজিস্ট্রেশন ফি বাবদ ১০০০ টাকা বিকাশ করে নিতে বলে।</p>
+                        <span class="status">তদন্তাধীন</span>
+                    </div>
+                </div>
+
+                <div class="scam-card">
+                    <div class="scam-info">
+                        <h3>ট্যালেন্ট হান্ট মিডিয়া</h3>
+                        <p><strong>এলাকা:</strong> জোহরা টাওয়ার, সিলেট</p>
+                        <p><strong>ফোন:</strong> 018XXXXXXXX</p>
+                        <p><strong>অভিযোগ:</strong> ভুয়া টিউশন লেটার দিয়ে টাকা হাতিয়ে নিয়েছে। পরে গিয়ে অফিস বন্ধ পাওয়া যায়।</p>
+                        <span class="status">প্রমাণিত প্রতারক</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="report" class="report-section">
+            <h2 class="section-title">প্রতারকের বিরুদ্ধে রিপোর্ট করুন</h2>
+            <form action="#" method="POST" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label for="scammer-name">প্রতারক ব্যক্তি বা মিডিয়ার নাম *</label>
+                    <input type="text" id="scammer-name" name="scammer_name" required placeholder="উদা: এক্স ওয়াই জেড মিডিয়া">
+                </div>
+
+                <div class="form-group">
+                    <label for="scammer-phone">ফোন নম্বর / বিকাশ নম্বর *</label>
+                    <input type="tel" id="scammer-phone" name="scammer_phone" required placeholder="উদা: 017XXXXXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">এলাকা/ঠিকানা *</label>
+                    <input type="text" id="location" name="location" required placeholder="উদা: মিরপুর ১০, ঢাকা">
+                </div>
+
+                <div class="form-group">
+                    <label for="scam-type">প্রতারণার ধরন *</label>
+                    <select id="scam-type" name="scam_type" required>
+                        <option value="">নির্বাচন করুন</option>
+                        <option value="advance_fee">অগ্রিম টাকা নিয়ে যোগাযোগ বন্ধ</option>
+                        <option value="fake_parent">ভুয়া অভিভাবক সেজে টাকা দাবি</option>
+                        <option value="fake_media">ভুয়া টিউশন মিডিয়ার অফিস</option>
+                        <option value="other">অন্যান্য</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="details">প্রতারণার বিস্তারিত বিবরণ *</label>
+                    <textarea id="details" name="details" required placeholder="কীভাবে প্রতারণা করা হলো বিস্তারিত লিখুন..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="evidence">প্রমাণ বা স্ক্রিনশট আপলোড করুন (যদি থাকে)</label>
+                    <input type="file" id="evidence" name="evidence" accept="image/*, .pdf">
+                </div>
+
+                <button type="submit" class="btn-submit">অভিযোগ জমা দিন</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 টিউশন স্ক্যাম বিডি  (Tution scam BD) | শিক্ষার্থীদের দ্বারা, শিক্ষার্থীদের জন্য।</p>
+    </footer>
+
+</body>
+</html>
